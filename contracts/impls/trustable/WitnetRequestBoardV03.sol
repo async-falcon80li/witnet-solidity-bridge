@@ -1,26 +1,27 @@
 // SPDX-License-Identifier: MIT
 
-pragma abicoder v2;
+pragma solidity >=0.7.0 <0.9.0;
+pragma experimental ABIEncoderV2;
 
-import "../WitnetUpgradableBoard.sol";
+import "../WitnetRequestBoardDestructibleBase.sol";
 import "../../data/WitnetBoardDataACLs.sol";
 
 /**
- * @title Witnet Requests Board mocked
- * @notice Contract to bridge requests to Witnet for testing purposes.
+ * @title Witnet Requests Board V03
+ * @notice Contract to bridge requests to Witnet Decenetralized Oracle Network.
  * @dev This contract enables posting requests that Witnet bridges will insert into the Witnet network.
  * The result of the requests will be posted back to this contract by the bridge nodes too.
  * @author Witnet Foundation
  */
 contract WitnetRequestBoardV03
     is 
-        WitnetUpgradableBoard,
+        WitnetRequestBoardDestructibleBase,
         WitnetBoardDataACLs
 {
     uint256 internal constant __ESTIMATED_REPORT_RESULT_GAS = 102496;
     
     constructor(bool _upgradable, bytes32 _versionTag)
-        WitnetUpgradableBoard(_upgradable, _versionTag)
+        WitnetRequestBoardDestructibleBase(_upgradable, _versionTag)
     {}
 
     // ================================================================================================================
