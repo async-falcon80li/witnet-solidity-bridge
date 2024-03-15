@@ -13,7 +13,9 @@ module.exports = async function (_, network, [, from]) {
   const specs = settings.getSpecs(network)
   const targets = settings.getArtifacts(network)
 
-  // Deploy/upgrade WitnetRequestBytecodes target implementation, if required
+  // ==========================================================================
+  // --- WitnetRequestBytecodes core implementation ---------------------------
+
   await deploy({
     network,
     targets,
@@ -30,7 +32,9 @@ module.exports = async function (_, network, [, from]) {
     },
   })
 
-  // Deploy/upgrade WitnetRequestFactory target implementation, if required
+  // ==========================================================================
+  // --- WitnetRequestFactory core implementation -----------------------------
+
   await deploy({
     network,
     targets,
@@ -49,7 +53,9 @@ module.exports = async function (_, network, [, from]) {
     },
   })
 
-  // Deploy/upgrade WitnetOracle target implementation, if required
+  // ==========================================================================
+  // --- WitnetOracle core implementation ---------------------------------
+
   await deploy({
     network,
     targets,
@@ -68,7 +74,9 @@ module.exports = async function (_, network, [, from]) {
     },
   })
 
-  // Deploy/upgrade WitnetPriceFeeds target implementation, if required
+  // ==========================================================================
+  // --- WitnetPriceFeeds core implementation ---------------------------------
+
   await deploy({
     network,
     targets,
